@@ -1,5 +1,32 @@
 HealthPal allows patients and doctors to schedule, manage, and communicate during consultations securely.
 
+# Get All Specialties
+
+Endpoint: GET /specialties  
+Role: Public / Authenticated Users  
+Description: Retrieve a list of all distinct doctor specialties available in the system.
+
+### Example Response (200 OK)  
+{  
+  "message": {  
+    "specialties": [  
+      { "id": 1, "name": "Cardiology" },  
+      { "id": 2, "name": "Pediatrics" },  
+      { "id": 3, "name": "Neurology" }  
+    ]  
+  }  
+}
+
+### Notes
+
+* Each specialty is assigned a sequential ID for display purposes.
+
+* Specialties with no doctors are not included.
+
+### Failure Notes
+
+* 500 Internal Server Error – Database query failure or server error.
+
 # Booking a Consultation
 
 Endpoint: POST /consultations/book  
