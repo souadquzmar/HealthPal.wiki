@@ -1,5 +1,3 @@
-# Remote Medical Consultations
-
 ## User Authentication & Doctor Verification
 To enable remote consultations, HealthPal provides secure registration, login, and doctor verification functionality.
 
