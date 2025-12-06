@@ -5,7 +5,8 @@ The HealthPal database is designed to manage patients, doctors, consultations, m
 
 Stores all system users, including patients, doctors, donors, NGOs, admins, and counselors.
 
-### Key Fields: id, full_name, email, password_hash, role, created_at
+### Key Fields: 
+id, full_name, email, password_hash, role, created_at
 
 ### Notes:
 
@@ -19,27 +20,34 @@ Stores all system users, including patients, doctors, donors, NGOs, admins, and 
 
 Stores additional information for users with role patient.
 
-### Key Fields: id, user_id, gender, date_of_birth, medical_history
+### Key Fields: 
+id, user_id, gender, date_of_birth, medical_history
 
-### Relationships: user_id → users.id
+### Relationships: 
+user_id → users.id
 
-### Notes: Patient records are deleted automatically if the corresponding user is deleted.
+### Notes: 
+Patient records are deleted automatically if the corresponding user is deleted.
 
 ## doctors
 
 Stores doctor-specific information.
 
-### Key Fields: id, user_id, specialty, license_number
+### Key Fields: 
+id, user_id, specialty, license_number
 
-### Relationships: user_id → users.id
+### Relationships: 
+user_id → users.id
 
-### Notes: Doctors must be verified before being assigned consultations.
+### Notes: 
+Doctors must be verified before being assigned consultations.
 
 ## appointments
 
 Stores scheduled consultations between patients and doctors.
 
-### Key Fields: id, patient_id, doctor_id, scheduled_at, status, notes
+### Key Fields: 
+id, patient_id, doctor_id, scheduled_at, status, notes
 
 ### Relationships:
 
@@ -57,25 +65,31 @@ Stores scheduled consultations between patients and doctors.
 
 Stores NGO information.
 
-### Key Fields: id, user_id, organization_name, description
+### Key Fields: 
+id, user_id, organization_name, description
 
-### Relationships: user_id → users.id
+### Relationships: 
+user_id → users.id
 
 ## cases
 
 Stores medical cases created by patients for donations.
 
-### Key Fields: id, patient_id, title, description, category, location, goal_amount, amount_raised, status
+### Key Fields: 
+id, patient_id, title, description, category, location, goal_amount, amount_raised, status
 
-### Relationships: patient_id → patients.id
+### Relationships: 
+patient_id → patients.id
 
-### Notes: Status can be active, resolved, in_progress.
+### Notes: 
+Status can be active, resolved, in_progress.
 
 ## donations
 
 Stores donations made by donors to cases or NGOs.
 
-### Key Fields: id, donor_id, ngo_id, case_id, type, amount, status, created_at
+### Key Fields: 
+id, donor_id, ngo_id, case_id, type, amount, status, created_at
 
 ### Relationships:
 
@@ -85,21 +99,25 @@ Stores donations made by donors to cases or NGOs.
 
 * case_id → cases.id
 
-### Notes: Type can be medicine, money, or supplies. Status: pending, received, cancelled.
+### Notes: 
+Type can be medicine, money, or supplies. Status: pending, received, cancelled.
 
 ## counselors
 
 Stores counselor information.
 
-### Key Fields: id, user_id, specialty, description, available
+### Key Fields: 
+id, user_id, specialty, description, available
 
-### Relationships: user_id → users.id
+### Relationships: 
+user_id → users.id
 
 ## counseling_sessions
 
 Stores scheduled sessions between counselors and patients.
 
-### Key Fields: id, counselor_id, patient_id, scheduled_at, status, notes
+### Key Fields: 
+id, counselor_id, patient_id, scheduled_at, status, notes
 
 ### Relationships:
 
@@ -107,15 +125,18 @@ Stores scheduled sessions between counselors and patients.
 
 * patient_id → patients.id
 
-### Notes: Status can be pending, confirmed, completed, cancelled.
+### Notes: 
+Status can be pending, confirmed, completed, cancelled.
 
 ## therapy_sessions & therapy_messages
 
 Stores live/active therapy sessions and messages.
 
-### therapy_sessions Key Fields: id, counselor_id, patient_id, started_at, status
+### therapy_sessions Key Fields: 
+id, counselor_id, patient_id, started_at, status
 
-### therapy_messages Key Fields: id, session_id, sender_role, message, sent_at
+### therapy_messages Key Fields: 
+id, session_id, sender_role, message, sent_at
 
 ### Relationships:
 
@@ -129,9 +150,11 @@ Stores live/active therapy sessions and messages.
 
 Stores messages and active calls for doctor-patient consultations.
 
-### Key Fields (messages): id, consultation_id, sender_role, message, sent_at
+### Key Fields (messages): 
+id, consultation_id, sender_role, message, sent_at
 
-### Key Fields (calls): id, consultation_id, started_by, started_at, ended_at, status
+### Key Fields (calls): 
+id, consultation_id, started_by, started_at, ended_at, status
 
 ### Relationships:
 
@@ -139,15 +162,18 @@ Stores messages and active calls for doctor-patient consultations.
 
 * consultation_calls.consultation_id → appointments.id
 
-### Notes: Supports real-time consultation communication and call tracking.
+### Notes: 
+Supports real-time consultation communication and call tracking.
 
 ## support_groups & group_posts
 
 Manages support groups for mental health discussion.
 
-### support_groups Key Fields: id, name, description, created_by, moderator_id
+### support_groups Key Fields: 
+id, name, description, created_by, moderator_id
 
-### group_posts Key Fields: id, group_id, user_id, content, removed
+### group_posts Key Fields: 
+id, group_id, user_id, content, removed
 
 ### Relationships:
 
@@ -159,13 +185,17 @@ Manages support groups for mental health discussion.
 
 Manages NGO partners and field medical missions.
 
-### ngo_partners Key Fields: id, user_id, organization_name, verified
+### ngo_partners Key Fields: 
+id, user_id, organization_name, verified
 
-### medical_missions Key Fields: id, ngo_id, title, start_date, end_date, type, status
+### medical_missions Key Fields: 
+id, ngo_id, title, start_date, end_date, type, status
 
-### mission_schedules Key Fields: id, mission_id, doctor_id, patient_id, scheduled_at, status
+### mission_schedules Key Fields: 
+id, mission_id, doctor_id, patient_id, scheduled_at, status
 
-### mission_notifications Key Fields: id, mission_id, community_id, message
+### mission_notifications Key Fields: 
+id, mission_id, community_id, message
 
 ### Relationships:
 
@@ -179,21 +209,27 @@ Manages NGO partners and field medical missions.
 
 Manages medical supplies and equipment.
 
-### medicines Key Fields: id, name, quantity, status
+### medicines Key Fields: 
+id, name, quantity, status
 
-### equipment Key Fields: id, name, available, location
+### equipment Key Fields: 
+id, name, available, location
 
-### inventory Key Fields: id, item_name, category, quantity, status
+### inventory Key Fields: 
+id, item_name, category, quantity, status
 
 ## health_guides, health_alerts, workshops
 
 Manages educational and public health resources.
 
-### health_guides Key Fields: id, title, category, content, language
+### health_guides Key Fields: 
+id, title, category, content, language
 
-### health_alerts Key Fields: id, title, description, severity, is_active, closed_at
+### health_alerts Key Fields: 
+id, title, description, severity, is_active, closed_at
 
-### workshops Key Fields: id, title, description, date, location, type, link
+### workshops Key Fields: 
+id, title, description, date, location, type, link
 
 ### Relationships Overview
 
