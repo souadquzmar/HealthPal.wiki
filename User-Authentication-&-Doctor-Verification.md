@@ -1,10 +1,10 @@
 To enable remote consultations, HealthPal provides secure registration, login, and doctor verification functionality.
 
-## User Registration
+# User Registration
 Endpoint: POST /auth/register  
 Registers a new user (patient, doctor, counselor, or NGO). Doctors are initially unverified.
 
-#### Example Request (Patient):
+### Example Request (Patient):
 POST /auth/register  
 {  
   "fullName": "John Doe",  
@@ -16,7 +16,7 @@ POST /auth/register
   "medical_history": "No chronic illnesses"  
 }  
 
-#### Example Response (201 Created):
+### Example Response (201 Created):
 {  
   "message": "User registered successfully",  
   "token": "<JWT Token>",  
@@ -27,7 +27,7 @@ POST /auth/register
   }  
 }  
 
-#### Notes:
+### Notes:
 
 * Doctors need admin verification before logging in.
 
@@ -35,12 +35,12 @@ POST /auth/register
 
 * JWT token valid for 7 days.
 
-## User Login
+# User Login
 
 Endpoint: POST /auth/login  
 Authenticates users and returns a JWT token.
 
-#### Example Request:
+### Example Request:
 
 POST /auth/login  
 {  
@@ -48,7 +48,7 @@ POST /auth/login
   "password": "securePass123"  
 }
 
-#### Example Response (200 OK):
+### Example Response (200 OK):
 
 {  
   "message": "Login successfully",  
@@ -60,24 +60,24 @@ POST /auth/login
   }  
 }
 
-#### Error Examples:
+### Error Examples:
 
 * Wrong password → 401 Unauthorized
 
 * Doctor pending verification → 403 Forbidden
 
-#### Notes:
+### Notes:
 
 * JWT token valid for 1 day.
 
 * Only verified doctors can log in.
 
-##  Doctor Verification (Admin Only)
+#  Doctor Verification (Admin Only)
 
 Endpoint: PATCH /admin/verifyDoctor/:id  
 Verifies a doctor account and adds them to the doctors table.
 
-#### Example Request:
+### Example Request:
 
 PATCH /admin/verifyDoctor/5  
 {  
@@ -85,19 +85,19 @@ PATCH /admin/verifyDoctor/5
   "license_number": "MD123456"  
 }  
 
-#### Example Response (200 OK):
+### Example Response (200 OK):
 
 {  
   "message": "Doctor verified and added to doctors table successfully."  
 }  
 
-#### Notes:
+### Notes:
 
 * Only admin users can perform this action.
 
 * Transaction ensures database integrity.
 
-#### Authentication Notes
+### Authentication Notes
 
 * Protected routes require the Authorization: Bearer <JWT Token> header.
 
