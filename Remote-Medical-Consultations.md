@@ -1,7 +1,7 @@
-## User Authentication & Doctor Verification
+# User Authentication & Doctor Verification
 To enable remote consultations, HealthPal provides secure registration, login, and doctor verification functionality.
 
-### User Registration
+## User Registration
 Endpoint: POST /auth/register  
 Registers a new user (patient, doctor, counselor, or NGO). Doctors are initially unverified.
 
@@ -36,7 +36,7 @@ POST /auth/register
 
 * JWT token valid for 7 days.
 
-### User Login
+## User Login
 
 Endpoint: POST /auth/login  
 Authenticates users and returns a JWT token.
@@ -73,7 +73,7 @@ POST /auth/login
 
 * Only verified doctors can log in.
 
-###  Doctor Verification (Admin Only)
+##  Doctor Verification (Admin Only)
 
 Endpoint: PATCH /admin/verifyDoctor/:id  
 Verifies a doctor account and adds them to the doctors table.
