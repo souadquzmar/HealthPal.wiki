@@ -14,7 +14,7 @@ It includes three main components:
 Endpoint: GET /equipment
 Description: Retrieve all available medical equipment in the system.
 
-Example Response (200 OK)
+### Example Response (200 OK)
 [
   {
     "id": 1,
@@ -27,7 +27,7 @@ Example Response (200 OK)
   }
 ]
 
-Failure Notes
+### Failure Notes
 
 500 – Database query failed.
 
@@ -36,7 +36,7 @@ Failure Notes
 Endpoint: POST /equipment
 Description: Register a new equipment item along with provider information.
 
-Example Request
+### Example Request
 {
   "name": "Wheelchair",
   "type": "Mobility",
@@ -45,13 +45,13 @@ Example Request
   "contact_info": "0599887766"
 }
 
-Example Response (201 Created)
+### Example Response (201 Created)
 {
   "message": "Equipment added successfully",
   "id": 12
 }
 
-Failure Notes
+### Failure Notes
 
 400 – Missing required fields.
 
@@ -62,17 +62,17 @@ Failure Notes
 Endpoint: PUT /equipment/:id
 Description: Updates if equipment is currently available or not.
 
-Example Request
+### Example Request
 {
   "available": 0
 }
 
-Example Response (200 OK)
+### Example Response (200 OK)
 {
   "message": "Equipment availability updated"
 }
 
-Failure Notes
+### Failure Notes
 
 404 – Equipment not found.
 
@@ -84,7 +84,7 @@ Failure Notes
 Endpoint: GET /inventory
 Description: Retrieve all donated items sorted by creation time.
 
-Example Response (200 OK)
+### Example Response (200 OK)
 {
   "success": true,
   "count": 3,
@@ -100,7 +100,7 @@ Example Response (200 OK)
   ]
 }
 
- Failure Notes
+###  Failure Notes
 
 500 – Internal server error.
 
@@ -109,7 +109,7 @@ Example Response (200 OK)
 Endpoint: POST /inventory
 Description: Add a new donated medicine/equipment item.
 
- Example Request
+###  Example Request
 {
   "item_name": "Surgical Gloves",
   "category": "equipment",
@@ -117,13 +117,13 @@ Description: Add a new donated medicine/equipment item.
   "donor_name": "Al-Hayat Hospital"
 }
 
- Example Response
+###  Example Response
 {
   "message": "Inventory item added successfully",
   "id": 13
 }
 
- Failure Notes
+###  Failure Notes
 
 400 – Missing item name or quantity.
 
@@ -134,17 +134,17 @@ Description: Add a new donated medicine/equipment item.
 Endpoint: PUT /inventory/:id
 Description: Update status (e.g., available, reserved, distributed).
 
-Example Request
+### Example Request
 {
   "status": "distributed"
 }
 
- Example Response
+###  Example Response
 {
   "message": "Inventory status updated successfully"
 }
 
- Failure Notes
+###  Failure Notes
 
 404 – Item not found.
 
@@ -156,7 +156,7 @@ Example Request
 Endpoint: GET /medicines
 Description: Retrieve all medicine requests requiring fulfillment.
 
-Example Response (200 OK)
+### Example Response (200 OK)
 {
   "success": true,
   "medicines": [
@@ -175,7 +175,7 @@ Example Response (200 OK)
 Endpoint: POST /medicines
 Description: Patient submits a request for critical medication.
 
- Example Request
+###  Example Request
 {
   "name": "Insulin",
   "description": "Urgently needed for diabetic patient",
@@ -184,13 +184,13 @@ Description: Patient submits a request for critical medication.
   "requester_contact": "0599990001"
 }
 
-Example Response
+### Example Response
 {
   "message": "Medicine request created successfully",
   "id": 21
 }
 
- Failure Notes
+###  Failure Notes
 
 400 – Missing required fields.
 
@@ -201,12 +201,12 @@ Example Response
 Endpoint: PUT /medicines/:id
 Description: NGO/volunteer marks a request as in_progress or fulfilled.
 
- Example Request
+###  Example Request
 {
   "status": "fulfilled"
 }
 
- Example Response
+###  Example Response
 {
   "message": "Medicine status updated successfully"
 }
