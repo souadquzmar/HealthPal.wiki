@@ -1,6 +1,6 @@
 HealthPal provides patients, especially children and war survivors, with mental health resources, counseling, and moderated support groups. This feature allows patients to connect with counselors, join support groups, and participate in anonymous therapy sessions.
 
-****# 1. Get All Counselors****
+``` **** 1. Get All Counselors****```
 
 Endpoint: GET /api/counselors
 Role: Public / Authenticated Users
