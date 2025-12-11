@@ -1,9 +1,37 @@
 HealthPal integrates with verified NGOs and supports volunteer medical missions to provide aid, mobile clinics, and surgery camps.
 
 # 1.NGOs
-## 1.1 Get Verified NGOs
+## 1.1 Register NGO
+**Endpoint:** POST /api/ngo/ngos/register
 
-**Endpoint:** GET /api/ngos
+**Role:** Public / Authenticated Users
+Allowed Roles: Any logged-in user
+
+**Description:** Retrieve a list of verified NGOs.
+
+### Request Example:
+```
+json
+{
+  "organization_name": "Global Relief",
+  "description": "Medical aid for conflict zones",
+  "website": "https://globalrelief.org",
+  "contact_email": "info@gr.org",
+  "contact_phone": "+1234567890"
+}
+```
+### Response Example (201 Created):
+```
+json
+{
+  "ngo_id": 12,
+  "message": "NGO registered - pending verification"
+}
+
+```
+## 1.2 Get Verified NGOs
+
+**Endpoint:** GET /api/ngo/nogs
 
 **Role:** Public / Authenticated Users
 
@@ -17,18 +45,22 @@ json
     "id": 1,
     "organization_name": "HealthAid",
     "description": "Medical support in conflict zones"
+    "verified": true
+
   },
   {
     "id": 2,
     "organization_name": "MedRelief",
     "description": "Mobile clinics and donations"
+    "verified": true
   }
 ]
 ```
 # 2. Mission Management
+
 ## 2.1 Mission Scheduling
 
-**Endpoint:** POST /api/missions
+**Endpoint:** POST /api/ngo/missions
 
 **Role:** Volunteer Doctor / Admin
 
