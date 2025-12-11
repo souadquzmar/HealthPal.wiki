@@ -210,11 +210,11 @@ Status: 200 OK
 
 JSON array of guides
 
-Failure Notes:
+### Failure Notes:
 
 500 – Internal server error
 
-Get Guide by ID – Success
+### Get Guide by ID – Success
 
 Endpoint: GET /api/health-guides/:id (Public)
 Input: guide_id
@@ -224,7 +224,7 @@ Status: 200 OK
 
 JSON object of guide
 
-Failure Notes:
+### Failure Notes:
 
 404 – Guide not found
 
@@ -249,7 +249,7 @@ Status: 201 Created
 
 Guide created in DB
 
-Failure Notes:
+### Failure Notes:
 
 400 – Missing title/content
 
@@ -277,7 +277,7 @@ Status: 200 OK
 
 Guide updated in DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Guide not found
 
@@ -297,7 +297,7 @@ Status: 200 OK
 
 Guide removed from DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Guide not found
 
@@ -317,7 +317,7 @@ Status: 200 OK
 
 JSON array of alerts
 
-Failure Notes:
+### Failure Notes:
 
 500 – Internal server error
 
@@ -331,7 +331,7 @@ Status: 200 OK
 
 JSON object of alert
 
-Failure Notes:
+### Failure Notes:
 
 404 – Alert not found
 
@@ -356,7 +356,7 @@ Status: 201 Created
 
 Alert created in DB
 
-Failure Notes:
+### Failure Notes:
 
 400 – Missing title/description
 
@@ -384,7 +384,7 @@ Status: 200 OK
 
 Alert updated in DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Alert not found
 
@@ -404,7 +404,7 @@ Status: 200 OK
 
 Alert removed from DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Alert not found
 
@@ -424,7 +424,7 @@ Status: 200 OK
 
 JSON array of workshops
 
-Failure Notes:
+### Failure Notes:
 
 500 – Internal server error
 
@@ -438,7 +438,7 @@ Status: 200 OK
 
 JSON object of workshop
 
-Failure Notes:
+### Failure Notes:
 
 404 – Workshop not found
 
@@ -465,7 +465,7 @@ Status: 201 Created
 
 Workshop added in DB
 
-Failure Notes:
+### Failure Notes:
 
 400 – Missing required fields
 
@@ -493,7 +493,7 @@ Status: 200 OK
 
 Workshop updated in DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Workshop not found
 
@@ -513,7 +513,7 @@ Status: 200 OK
 
 Workshop removed from DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Workshop not found
 
@@ -533,7 +533,7 @@ Status: 200 OK
 
 JSON array of equipment
 
-Failure Notes:
+### Failure Notes:
 
 500 – Internal server error
 
@@ -558,7 +558,7 @@ Status: 201 Created
 
 Equipment added in DB
 
-Failure Notes:
+### Failure Notes:
 
 400 – Missing required fields
 
@@ -583,7 +583,7 @@ Status: 200 OK
 
 Equipment availability updated in DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Equipment not found
 
@@ -603,7 +603,7 @@ Status: 200 OK
 
 JSON array of inventory items
 
-Failure Notes:
+### Failure Notes:
 
 500 – Internal server error
 
@@ -627,7 +627,7 @@ Status: 201 Created
 
 Item added in DB
 
-Failure Notes:
+### Failure Notes:
 
 400 – Missing item_name or quantity
 
@@ -652,7 +652,7 @@ Status: 200 OK
 
 Inventory status updated in DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Item not found
 
@@ -672,7 +672,7 @@ Status: 200 OK
 
 JSON array of medicine requests
 
-Failure Notes:
+### Failure Notes:
 
 500 – Internal server error
 
@@ -697,7 +697,7 @@ Status: 201 Created
 
 Request saved in DB
 
-Failure Notes:
+### Failure Notes:
 
 400 – Missing required fields
 
@@ -722,7 +722,7 @@ Status: 200 OK
 
 Request status updated in DB
 
-Failure Notes:
+### Failure Notes:
 
 404 – Request not found
 
