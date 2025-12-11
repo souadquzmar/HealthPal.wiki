@@ -1,7 +1,7 @@
 HealthPal provides mental health resources, counseling, and moderated support groups for patients, especially children and war survivors. This feature allows patients to connect with counselors, join support groups, and participate in anonymous therapy sessions.
 
 # 1. Counseling Services
-## Get All Counselors
+### 1.1 Get All Counselors
 
 **Endpoint:** GET /api/counselors  
 **Role:** Public / Authenticated Users  
@@ -36,7 +36,7 @@ HealthPal provides mental health resources, counseling, and moderated support gr
 
 **Role:** Patient.
 
-**Description:** Book a one-on-one counseling session with a counselor.
+**Description:** Book a counseling session with a counselor.
 
 ### Request Example:
 ```
@@ -67,7 +67,7 @@ json
 
 **Role:** Authenticated User
 
-**Description:** Create a new support group for specific mental health topics.
+**Description:** Create a new support group.
 
 ### Request Example:
 ```
@@ -85,6 +85,9 @@ json
   "message": "Support group created"
 }
 ```
+### Failure Notes:
+500 – Failed to create group
+
 ## 2.2 Get All Support Groups
 
 **Endpoint:** GET /api/support-groups
@@ -105,14 +108,17 @@ json
   }
 ]
 ```
+### Failure Notes:
+500 – Failed to fetch groups
+
 # 3. Group Posts
-## 3.1 Create a Post
+## 3.1 Create Group Post
 
 **Endpoint:**  POST /api/group-posts
 
 **Role:**  Authenticated User
 
-**Description:**  Create a post within a support group.
+**Description:**  Post content inside a support group.
 
 ### Request Example:
 ```
@@ -129,13 +135,16 @@ json
   "post_id": 10
 }
 ```
+### Failure Notes:
+500 – Failed to create post
+
 ## 3.2 Get Group Posts
 
 **Endpoint:** GET /api/group-posts/:group_id.
 
 **Role:** Public / Authenticated Users.
 
-**Description:** Retrieve all posts from a specific support group.
+**Description:** Get all posts for a specific support group.
 
 ## Response Example (200 OK):
 ```
@@ -150,6 +159,9 @@ json
   }
 ]
 ```
+### Failure Notes:
+500 – Failed to fetch posts
+
 # 4. Anonymous Therapy Chat
 ## 4.1 Start Anonymous Therapy
 
@@ -173,13 +185,17 @@ json
   "session_id": 7
 }
 ```
-## 4.2 Send Message
+### Failure Notes:
+404 – Patient not found
+500 – Failed to start session
+
+## 4.2 Send Therapy Message
 
 **Endpoint:** POST /api/therapy/message
 
 **Role:** Authenticated User
 
-**Description:** Send a message in an ongoing anonymous therapy session.
+**Description:** Send a message inside a therapy session.
 
 ### Request Example:
 ```
@@ -197,7 +213,10 @@ json
   "message": "Message sent"
 }
 ```
-## 4.3 Get Messages
+### Failure Notes:
+500 – Failed to send message
+
+## 4.3 Get Therapy Messages
 
 **Endpoint:** GET /api/therapy/messages/:session_id
 
@@ -223,7 +242,8 @@ json
   }
 ]
 ```
-### Failure Notes (for all anonymous therapy endpoints):
+### Failure Notes:
+ (for all anonymous therapy endpoints):
 
 404 Not Found – Patient or session not found
 
