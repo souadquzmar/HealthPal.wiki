@@ -51,6 +51,7 @@ Description: Retrieve a single guide by ID.
 ## Create Guide
 
 Endpoint: POST /guides
+Authorization: Bearer <token> (Admin only)
 Description: Add a new health guide.
 
 ###  Example Request
@@ -69,12 +70,14 @@ Description: Add a new health guide.
 ###  Failure Notes
 
 400 – Missing title or content
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 ## Update Guide
 
 Endpoint: PUT /guides/:id
+Authorization: Bearer <token> (Admin only)
 Description: Update an existing guide.
 
 ###  Example Request
@@ -91,12 +94,14 @@ Description: Update an existing guide.
 ###  Failure Notes
 
 404 – Guide not found
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 ## Delete Guide
 
 Endpoint: DELETE /guides/:id
+Authorization: Bearer <token> (Admin only)
 Description: Remove a guide from the system.
 
 ###  Example Response
@@ -107,7 +112,8 @@ Description: Remove a guide from the system.
 ###  Failure Notes
 
 404 – Guide not found
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 # Public Health Alerts API
@@ -163,6 +169,7 @@ Endpoint: GET /alerts/:id
 ## Create Alert
 
 Endpoint: POST /alerts
+Authorization: Bearer <token> (Admin only)
 Description: Add a new public health alert.
 
 ###  Example Request
@@ -181,12 +188,14 @@ Description: Add a new public health alert.
 ###  Failure Notes
 
 400 – Missing title or description
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 ## Update Alert
 
 Endpoint: PUT /alerts/:id
+Authorization: Bearer <token> (Admin only)
 Description: Update an existing alert.
 
 ###  Example Request
@@ -203,12 +212,14 @@ Description: Update an existing alert.
 ###  Failure Notes
 
 404 – Alert not found
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 ## Delete Alert
 
 Endpoint: DELETE /alerts/:id
+Authorization: Bearer <token> (Admin only)
 
 ###  Example Response
 {
@@ -218,7 +229,8 @@ Endpoint: DELETE /alerts/:id
 ###  Failure Notes
 
 404 – Alert not found
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 #  Workshops & Webinars API
@@ -267,7 +279,7 @@ Endpoint: GET /workshops/:id
 ## Create Workshop
 
 Endpoint: POST /workshops
-
+Authorization: Bearer <token> (Admin only)
 ###  Example Request
 {
   "title": "Maternal Health Session",
@@ -286,13 +298,14 @@ Endpoint: POST /workshops
 ###  Failure Notes
 
 400 – Missing required fields
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 ## Update Workshop
 
 Endpoint: PUT /workshops/:id
-
+Authorization: Bearer <token> (Admin only)
 ### Example Request
 {
   "title": "Updated Maternal Health Session",
@@ -307,13 +320,14 @@ Endpoint: PUT /workshops/:id
 ###  Failure Notes
 
 404 – Workshop not found
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 ## Delete Workshop
 
 Endpoint: DELETE /workshops/:id
-
+Authorization: Bearer <token> (Admin only)
 ###  Example Response
 {
   "message": "Workshop deleted"
@@ -322,7 +336,8 @@ Endpoint: DELETE /workshops/:id
 ###  Failure Notes
 
 404 – Workshop not found
-
+401 – Unauthorized
+403 – Forbidden
 500 – Internal server error
 
 #  Testing Summary
