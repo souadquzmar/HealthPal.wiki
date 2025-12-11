@@ -731,3 +731,483 @@ Request status updated in DB
 403 – Forbidden
 
 500 – Internal server error
+
+# Mental Health Services
+
+HealthPal provides mental health resources, counseling, and moderated support groups for patients, especially children and war survivors. This feature allows patients to connect with counselors, join support groups, and participate in anonymous therapy sessions.
+
+## 1. Counseling Services
+### 1.1 Get All Counselors
+
+**Endpoint:** GET /api/mental/counselors
+
+**Role:** Public / Authenticated Users
+
+**Description:** Retrieve a list of all available counselors.
+
+**Expected Response (200 OK):**
+```
+[
+  {
+    "id": 1,
+    "full_name": "Dr. Ahmed Khalil",
+    "specialty": "PTSD",
+    "description": "Expert in PTSD, war trauma, and child counseling",
+    "available": 1
+  },
+  {
+    "id": 2,
+    "full_name": "Admin User",
+    "specialty": "Stress",
+    "description": "Specialist in chronic stress and family support",
+    "available": 1
+  }
+]
+```
+### Failure Notes:
+
+500 Internal Server Error – Database query failure or server error
+
+### 1.2 Book a Counseling Session
+
+**Endpoint:** POST /api/mental/counseling/book
+**Role:** Patient
+
+**Description:** Book a counseling session with a counselor.
+
+### Request Example:
+```
+{
+  "counselor_id": 1,
+  "scheduled_at": "2025-12-15T14:00:00Z",
+  "notes": "Need urgent consultation for trauma"
+}
+```
+**Expected Response (201 Created):**
+```
+{
+  "session_id": 5,
+  "message": "Session booked successfully"
+}
+```
+### Failure Notes:
+
+404 Not Found – Patient not found
+
+400 Bad Request – Invalid input
+
+500 Internal Server Error – Booking failed
+
+## 2. Support Groups
+### 2.1 Create a Support Group
+
+**Endpoint:** POST /api/mental/groups
+**Role:** Authenticated User
+
+**Description:** Create a new support group.
+
+**Request Example:**
+```
+{
+  "name": "War Survivors Support",
+  "description": "Safe space for trauma survivors"
+}
+```
+Failure Notes:
+
+500 Internal Server Error – Failed to create group
+
+### 2.2 Get All Support Groups
+
+**Endpoint:** GET /api/mental/groups
+**Role:** Public / Authenticated Users
+
+**Description:** Retrieve a list of all support groups.
+
+**Expected Response (200 OK):**
+```
+[
+  {
+    "id": 1,
+    "name": "War Survivors Support",
+    "description": "Safe space for trauma survivors",
+    "created_at": "2025-11-09T18:28:01.000Z",
+    "creator": "Ro'a jedi"
+  }
+]
+```
+### Failure Notes:
+
+500 Internal Server Error – Failed to fetch groups
+
+## 3. Group Posts
+### 3.1 Create Group Post
+
+**Endpoint:** POST /api/mental/groups/post
+**Role:** Authenticated User
+
+**Description:** Post content inside a support group.
+
+** Request Example:**
+```
+{
+  "group_id": 1,
+  "content": "I feel lost after the war..."
+}
+```
+**Expected Response (201 Created):**
+```
+{
+  "post_id": 1
+}
+```
+
+### Failure Notes:
+
+500 Internal Server Error – Failed to create post
+
+### 3.2 Get Group Posts
+
+**Endpoint:** GET /api/mental/groups/:group_id/posts
+**Role: **Public / Authenticated Users
+
+**Description:** Get all posts for a specific support group.
+
+**Expected Response (200 OK):**
+```
+[
+  {
+    "id": 1,
+    "content": "I feel lost after the war...",
+    "created_at": "2025-11-09T18:31:00.000Z",
+    "full_name": "Ro'a jedi",
+    "role": "patient"
+  }
+]
+```
+
+**Failure Notes:**
+
+500 Internal Server Error – Failed to fetch posts
+
+## 4. Anonymous Therapy Chat
+### 4.1 Start Anonymous Therapy
+
+**Endpoint:** POST /api/mental/therapy/start
+**Role:** Patient
+
+**Description:** Start an anonymous therapy session with a counselor.
+
+**Request Example:**
+```
+{
+  "counselor_id": 1
+}
+```
+
+**Expected Response (201 Created):**
+```
+{
+  "session_id": 11
+}
+```
+
+**Failure Notes:**
+
+404 – Patient not found
+
+500 – Failed to start session
+
+### 4.2 Send Therapy Message
+
+**Endpoint:** POST /api/mental/therapy/message
+**Role:** Authenticated User
+
+**Description:** Send a message inside a therapy session.
+
+**Request Example:**
+```
+{
+  "session_id": 7,
+  "message": "I can't sleep after the events..."
+}
+```
+
+**Expected Response (200 OK):**
+```
+{
+  "success": true,
+  "message": "Message sent"
+}
+```
+
+**Failure Notes:**
+
+500 – Failed to send message
+
+### 4.3 Get Therapy Messages
+
+**Endpoint:** GET /api/mental/therapy/:session_id/messages
+**Role:** Authenticated User
+
+**Description: **Retrieve all messages from a specific therapy session.
+
+**Expected Response (200 OK):**
+```
+[
+  {
+    "id": 4,
+    "sender_role": "patient",
+    "message": "I can't sleep after the events...",
+    "sent_at": "2025-11-09T19:14:51.000Z"
+  }
+]
+```
+
+**Failure Notes:**
+
+404 – Patient or session not found
+
+500 – Failed to fetch messages
+
+### NGO & Medical Missions Management
+
+this Feature enables NGOs to register, manage medical missions, and coordinate schedules and notifications. Patients and doctors can interact with missions (schedule requests, offer availability) and receive notifications.
+
+## 1. NGO Management
+### 1.1 Get Verified NGOs
+
+**Endpoint:** GET /api/ngo/verified
+**Role:** Public / Authenticated Users
+
+**Description:** Retrieve all verified NGOs.
+
+**Expected Response (200 OK):**
+```
+[
+  {
+    "id": 1,
+    "organization_name": "HealthAid",
+    "description": "NGO providing medical support in war zones",
+    "website": "https://healthaid.org",
+    "contact_email": "contact@healthaid.org",
+    "contact_phone": "+970599998888",
+    "verified": true
+  }
+]
+```
+
+**Failure Notes:**
+
+500 Internal Server Error – Database query failure or server error
+
+### 1.2 Register NGO
+
+**Endpoint:** POST /api/ngo/register
+**Role:** Public
+
+**Description:** Register a new NGO.
+
+**Request Example:**
+```
+{
+  "fullName": "John Doe",
+  "email": "john@ngo.org",
+  "password": "password123",
+  "organization_name": "NewHealth NGO",
+  "description": "Providing healthcare to refugees",
+  "website": "https://newhealth.org",
+  "contact_email": "contact@newhealth.org",
+  "contact_phone": "0599990000"
+}
+```
+
+**Expected Response (201 Created):**
+```
+{
+  "message": "NGO registered successfully",
+  "ngo_id": 5,
+  "user_id": 12
+}
+```
+
+**Failure Notes:**
+
+400 Bad Request – Missing required fields
+
+409 Conflict – Email already exists
+
+500 Internal Server Error – Registration failed
+
+### 2. Medical Missions
+## 2.1 Create Medical Mission
+
+**Endpoint:** POST /api/ngo/missions
+**Role:** Authenticated NGO
+
+**Description:** Create a new medical mission.
+
+**Request Example:**
+```
+{
+  "title": "Free Dental Checkup",
+  "description": "Dental camp for children in Gaza",
+  "location": "Gaza City",
+  "start_date": "2025-12-15T08:00:00Z",
+  "end_date": "2025-12-15T16:00:00Z",
+  "type": "dental"
+}
+```
+
+**Expected Response (201 Created):**
+```
+{
+  "mission_id": 10,
+  "message": "Mission created"
+}
+```
+
+**Failure Notes:**
+
+400 Bad Request – NGO not found
+
+500 Internal Server Error – Mission creation failed
+
+## 2.2 Get All Medical Missions
+
+**Endpoint:** GET /api/ngo/missions
+**Role:** Public / Authenticated Users
+
+**Description:** Retrieve all medical missions with NGO details.
+
+**Expected Response (200 OK):**
+```
+[
+  {
+    "id": 10,
+    "ngo_id": 5,
+    "title": "Free Dental Checkup",
+    "description": "Dental camp for children in Gaza",
+    "location": "Gaza City",
+    "start_date": "2025-12-15T08:00:00Z",
+    "end_date": "2025-12-15T16:00:00Z",
+    "type": "dental",
+    "created_by": 12,
+    "organization_name": "NewHealth NGO"
+  }
+]
+```
+
+**Failure Notes:**
+
+500 Internal Server Error – Failed to fetch missions
+
+## 3. Mission Scheduling
+### 3.1 Request Mission Schedule (Patient)
+
+**Endpoint:** POST /api/ngo/missions/schedule/request
+**Role: **Patient
+
+**Description:** Patient requests a schedule for a mission.
+
+**Request Example:**
+```
+{
+  "mission_id": 10,
+  "scheduled_at": "2025-12-15T10:00:00Z",
+  "notes": "Need checkup for child"
+}
+```
+
+**Expected Response (201 Created):**
+```
+{
+  "schedule_id": 22,
+  "message": "Request sent"
+}
+```
+
+**Failure Notes:**
+
+500 Internal Server Error – Schedule request failed
+
+## 3.2 Offer Doctor Availability
+
+**Endpoint:** POST /api/ngo/missions/schedule/offer
+**Role:** Doctor
+
+**Description: **Doctor offers availability for a mission.
+
+**Request Example:**
+```
+{
+  "mission_id": 10,
+  "scheduled_at": "2025-12-15T10:00:00Z"
+}
+```
+
+**Expected Response (201 Created):**
+```
+{
+  "schedule_id": 23,
+  "message": "Availability offered"
+}
+```
+
+**Failure Notes:**
+
+400 Bad Request – Doctor profile not found
+
+500 Internal Server Error – Offer failed
+
+## 4. Mission Notifications
+### 4.1 Create Notification
+
+**Endpoint:** POST /api/ngo/missions/:mission_id/notify
+**Role: **Authenticated NGO
+
+**Description:** Send a notification to community or participants about a mission.
+
+**Request Example:**
+```
+{
+  "message": "Dental camp starts at 8 AM tomorrow",
+  "community_id": 3
+}
+```
+
+**Expected Response (201 Created):**
+```
+{
+  "notification_id": 11,
+  "message": "Notification sent"
+}
+```
+
+**Failure Notes:**
+
+500 Internal Server Error – Notification failed
+
+### 4.2 Get Mission Notifications
+
+**Endpoint:** GET /api/ngo/missions/:mission_id/notifications
+**Role:** Public / Authenticated Users
+
+**Description:** Retrieve all notifications related to a specific mission.
+
+**Expected Response (200 OK):**
+```
+[
+  {
+    "id": 11,
+    "mission_id": 10,
+    "community_id": 3,
+    "message": "Dental camp starts at 8 AM tomorrow",
+    "sent_at": "2025-12-10T18:00:00.000Z"
+  }
+]
+```
+
+**Failure Notes:**
+
+500 Internal Server Error – Failed to fetch notifications
