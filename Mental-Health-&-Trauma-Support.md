@@ -3,7 +3,7 @@ HealthPal provides mental health resources, counseling, and moderated support gr
 # 1. Counseling Services
 ### 1.1 Get All Counselors
 
-**Endpoint:** GET /api/counselors  
+**Endpoint:** GET /api/mental/counselors 
 **Role:** Public / Authenticated Users  
 **Description:** Retrieve a list of all available counselors.
 
@@ -11,19 +11,19 @@ HealthPal provides mental health resources, counseling, and moderated support gr
 ```json
 [
   {
-    "id": 1,
-    "full_name": "Dr. Alice",
-    "specialty": "PTSD",
-    "description": "Expert in trauma counseling",
-    "available": true
-  },
-  {
-    "id": 2,
-    "full_name": "Dr. Bob",
-    "specialty": "Grief & Loss",
-    "description": "Specialist in grief therapy for children",
-    "available": true
-  }
+        "id": 1,
+        "full_name": "Dr. Ahmed Khalil",
+        "specialty": "PTSD",
+        "description": "Expert in PTSD, war trauma, and child counseling",
+        "available": 1
+    },
+    {
+        "id": 2,
+        "full_name": "Admin User",
+        "specialty": "stress",
+        "description": "Specialist in chronic stress and family support",
+        "available": 1
+    }
 ]
 ```
 ### Failure Notes:
@@ -32,7 +32,7 @@ HealthPal provides mental health resources, counseling, and moderated support gr
 
 ## 1.2 Book a Counseling Session
 
-**Endpoint:** POST /api/counselors/schedule.
+**Endpoint:** POST /api/mental/counseling/book
 
 **Role:** Patient.
 
@@ -42,8 +42,8 @@ HealthPal provides mental health resources, counseling, and moderated support gr
 ```
 json
 {
-  "counselor_id": 1,
-  "scheduled_at": "2025-12-10T10:00:00Z"
+    "session_id": 7,
+    "message": "Session booked successfully"
 }
 ```
 ### Response Example (201 Created):
@@ -63,7 +63,7 @@ json
 # 2. Support Groups
 ## 2.1 Create a Support Group
 
-**Endpoint:** POST /api/support-groups
+**Endpoint:** POST /api/mental/groups
 
 **Role:** Authenticated User
 
@@ -73,16 +73,16 @@ json
 ```
 json
 {
-  "name": "Chronic Illness Support",
-  "description": "A space for patients and families to discuss chronic conditions"
+  "name": "War Survivors Support",
+  "description": "Safe space for trauma survivors"
 }
 ```
 ### Response Example (201 Created):
 ```
 json
 {
-  "group_id": 3,
-  "message": "Support group created"
+    "group_id": 5,
+    "message": "Support group created"
 }
 ```
 ### Failure Notes:
@@ -90,7 +90,7 @@ json
 
 ## 2.2 Get All Support Groups
 
-**Endpoint:** GET /api/support-groups
+**Endpoint:** GET /api/mental/groups
 
 **Role:** Public / Authenticated Users
 
@@ -100,12 +100,12 @@ json
 json
 [
   {
-    "id": 1,
-    "name": "Trauma Recovery",
-    "description": "Support for PTSD patients",
-    "created_at": "2025-12-01T10:00:00Z",
-    "creator": "Dr. Alice"
-  }
+        "id": 1,
+        "name": "War Survivors Support",
+        "description": "Safe space for trauma survivors",
+        "created_at": "2025-11-09T18:28:01.000Z",
+        "creator": "Ro'a jedi"
+    }
 ]
 ```
 ### Failure Notes:
@@ -114,7 +114,7 @@ json
 # 3. Group Posts
 ## 3.1 Create Group Post
 
-**Endpoint:**  POST /api/group-posts
+**Endpoint:**  POST /api/mental/groups/post
 
 **Role:**  Authenticated User
 
@@ -125,14 +125,14 @@ json
 json
 {
   "group_id": 1,
-  "content": "Today I learned coping techniques for stress."
+  "content": "I feel lost after the war..."
 }
 ```
 ### Response Example (201 Created):
 ```
 json
 {
-  "post_id": 10
+  "post_id": 1
 }
 ```
 ### Failure Notes:
@@ -140,7 +140,7 @@ json
 
 ## 3.2 Get Group Posts
 
-**Endpoint:** GET /api/group-posts/:group_id.
+**Endpoint:** GET /api/mental/groups/:group_id/posts.
 
 **Role:** Public / Authenticated Users.
 
@@ -150,13 +150,13 @@ json
 ```
 json
 [
-  {
-    "id": 10,
-    "content": "Today I learned coping techniques for stress.",
-    "created_at": "2025-12-06T16:30:00Z",
-    "full_name": "John Doe",
-    "role": "patient"
-  }
+   {
+        "id": 1,
+        "content": "I feel lost after the war...",
+        "created_at": "2025-11-09T18:31:00.000Z",
+        "full_name": "Ro'a jedi",
+        "role": "patient"
+    }
 ]
 ```
 ### Failure Notes:
@@ -165,7 +165,7 @@ json
 # 4. Anonymous Therapy Chat
 ## 4.1 Start Anonymous Therapy
 
-**Endpoint:** POST /api/therapy/start
+**Endpoint:** POST /api/mental/therapy/start
 
 **Role:** Patient
 
@@ -182,7 +182,7 @@ json
 ```
 json
 {
-  "session_id": 7
+  "session_id": 11
 }
 ```
 ### Failure Notes:
@@ -191,7 +191,7 @@ json
 
 ## 4.2 Send Therapy Message
 
-**Endpoint:** POST /api/therapy/message
+**Endpoint:** POST /api/mental/therapy/message
 
 **Role:** Authenticated User
 
@@ -202,7 +202,7 @@ json
 json
 {
   "session_id": 7,
-  "message": "I feel stressed today."
+  "message": "I can't sleep after the events..."
 }
 ```
 ### Response Example (200 OK):
@@ -218,7 +218,7 @@ json
 
 ## 4.3 Get Therapy Messages
 
-**Endpoint:** GET /api/therapy/messages/:session_id
+**Endpoint:** GET /api/mental/therapy/:session_id/messages
 
 **Role:** Authenticated User
 
@@ -228,18 +228,12 @@ json
 ```
 json
 [
-  {
-    "id": 1,
-    "sender_role": "patient",
-    "message": "I feel stressed today.",
-    "sent_at": "2025-12-06T16:30:00Z"
-  },
-  {
-    "id": 2,
-    "sender_role": "counselor",
-    "message": "Let's discuss coping techniques.",
-    "sent_at": "2025-12-06T16:32:00Z"
-  }
+    {
+        "id": 4,
+        "sender_role": "patient",
+        "message": "I can't sleep after the events...",
+        "sent_at": "2025-11-09T19:14:51.000Z"
+    }
 ]
 ```
 ### Failure Notes:
