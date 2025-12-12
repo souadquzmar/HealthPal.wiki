@@ -42,8 +42,8 @@ HealthPal provides mental health resources, counseling, and moderated support gr
 ```
 json
 {
-    "session_id": 7,
-    "message": "Session booked successfully"
+  "counselor_id": 1,
+  "scheduled_at": "2025-11-15 14:00:00"
 }
 ```
 ### Response Example (201 Created):
